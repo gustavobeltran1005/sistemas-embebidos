@@ -1,0 +1,58 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do lab8_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {C:/Users/54225/Desktop/lab8/fsm_acceso.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity fsm_acceso
+# -- Compiling architecture BEHAVIOR of fsm_acceso
+# 
+# vcom -93 -work work {C:/Users/54225/Desktop/lab8/fsm_acceso.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity fsm_acceso
+# -- Compiling architecture BEHAVIOR of fsm_acceso
+# vcom -93 -work work {C:/Users/54225/Desktop/lab8/tb_fsm_acceso.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity tb_fsm_acceso
+# -- Compiling architecture sim of tb_fsm_acceso
+# -- Loading entity fsm_acceso
+# 
+# vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs="+acc"  tb_fsm_acceso
+# vsim -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs=\"+acc\" -t 1ps tb_fsm_acceso 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_fsm_acceso(sim)
+# Loading work.fsm_acceso(behavior)
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# ** Note: FIN tb_fsm_acceso: casos = 28, errores = 0
+#    Time: 1092 ns  Iteration: 0  Instance: /tb_fsm_acceso
+add wave -position insertpoint  \
+sim:/tb_fsm_acceso/uut/fstate
+restart -f
+run -all
+# ** Note: FIN tb_fsm_acceso: casos = 28, errores = 0
+#    Time: 1092 ns  Iteration: 0  Instance: /tb_fsm_acceso

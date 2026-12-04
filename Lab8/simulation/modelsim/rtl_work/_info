@@ -1,0 +1,76 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\54225\Desktop\lab8\simulation\modelsim
+Efsm_acceso
+Z1 w1796335969
+Z2 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z3 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z4 dC:\Users\54225\Desktop\lab8\simulation\modelsim
+Z5 8C:/Users/54225/Desktop/lab8/fsm_acceso.vhd
+Z6 FC:/Users/54225/Desktop/lab8/fsm_acceso.vhd
+l0
+L21
+V9h<n3P9W4AdATfSAEdPz23
+Z7 OV;C;10.1d;51
+31
+Z8 !s108 1796336109.805000
+Z9 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab8/fsm_acceso.vhd|
+Z10 !s107 C:/Users/54225/Desktop/lab8/fsm_acceso.vhd|
+Z11 o-93 -work work -O0
+Z12 tExplicit 1
+!s100 heC@_B<T6lfozEBEHo]>f0
+!i10b 1
+Abehavior
+R2
+R3
+Z13 DEx4 work 10 fsm_acceso 0 22 9h<n3P9W4AdATfSAEdPz23
+l37
+L33
+VB6QKY:mNe^f>Y?maD[jn83
+!s100 9]NZT>Q`Zn1jfklY43Emd3
+R7
+31
+R8
+R9
+R10
+R11
+R12
+!i10b 1
+Etb_fsm_acceso
+Z14 w1796315823
+R2
+R3
+R4
+Z15 8C:/Users/54225/Desktop/lab8/tb_fsm_acceso.vhd
+Z16 FC:/Users/54225/Desktop/lab8/tb_fsm_acceso.vhd
+l0
+L20
+VA4^`fo^l44I4^@Z:ld`iG1
+!s100 <]HYiI?MB<mf6N=G?ZdeI2
+R7
+31
+!i10b 1
+Z17 !s108 1796336109.884000
+Z18 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab8/tb_fsm_acceso.vhd|
+Z19 !s107 C:/Users/54225/Desktop/lab8/tb_fsm_acceso.vhd|
+R11
+R12
+Asim
+R13
+R2
+R3
+DEx4 work 13 tb_fsm_acceso 0 22 A4^`fo^l44I4^@Z:ld`iG1
+l56
+L23
+VnDWYoH3Q5@>cb1n9FZZ8D0
+!s100 Jc9;@:>kGaamJc9fIThM70
+R7
+31
+!i10b 1
+R17
+R18
+R19
+R11
+R12
