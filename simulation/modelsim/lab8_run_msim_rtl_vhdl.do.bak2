@@ -1,0 +1,20 @@
+transcript on
+if {[file exists rtl_work]} {
+	vdel -lib rtl_work -all
+}
+vlib rtl_work
+vmap work rtl_work
+
+vcom -93 -work work {C:/Users/54225/Desktop/lab8/sincronizador_2ff.vhd}
+vcom -93 -work work {C:/Users/54225/Desktop/lab8/lab8.vhd}
+vcom -93 -work work {C:/Users/54225/Desktop/lab8/registro_led.vhd}
+vcom -93 -work work {C:/Users/54225/Desktop/lab8/detector_flanco.vhd}
+
+vcom -93 -work work {C:/Users/54225/Desktop/lab8/tb_detector_flanco.vhd}
+
+vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs="+acc"  tb_detector_flanco
+
+add wave *
+view structure
+view signals
+run -all

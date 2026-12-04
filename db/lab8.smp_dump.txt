@@ -1,0 +1,6 @@
+
+State Machine - |control_acceso_top|fsm_acceso:u_fsm|fstate
+Name fstate.RECHAZADO fstate.ACEPTADO fstate.ESPERA 
+fstate.ESPERA 0 0 0 
+fstate.ACEPTADO 0 1 1 
+fstate.RECHAZADO 1 0 1 

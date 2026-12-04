@@ -1,0 +1,44 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Detector de flanco ascendente.
+-- 'entrada' debe venir YA sincronizada (salida de sincronizador_2ff)
+-- y con nivel activo en alto (KEY1 invertido antes del sincronizador).
+-- 'pulso' vale '1' durante exactamente UN ciclo de clk por cada
+-- transicion 0 -> 1 de 'entrada', sin importar cuanto dure el nivel alto.
+-- Reset sincrono, activo en alto: pone la salida en '0' y carga el
+-- registro del valor anterior con '1'. Asi, al salir del reset NO se
+-- genera un pulso espurio, ni siquiera si KEY1 ya estaba presionado
+-- (hay que soltarlo y volver a pulsar para validar).
+
+entity detector_flanco is
+    port (
+        clk     : in  std_logic;
+        rst     : in  std_logic;   -- reset sincrono, activo en alto
+        entrada : in  std_logic;   -- senal sincronizada, activa en alto
+        pulso   : out std_logic    -- pulso de un ciclo por flanco ascendente
+    );
+end entity detector_flanco;
+
+architecture rtl of detector_flanco is
+    signal entrada_ant : std_logic := '1';  -- valor de 'entrada' en el ciclo anterior
+    signal pulso_reg   : std_logic := '0';
+begin
+
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                entrada_ant <= '1';   -- "como si ya estuviera en alto"
+                pulso_reg   <= '0';
+            else
+                entrada_ant <= entrada;
+                -- flanco ascendente: ahora '1' y antes '0'
+                pulso_reg   <= entrada and (not entrada_ant);
+            end if;
+        end if;
+    end process;
+
+    pulso <= pulso_reg;
+
+end architecture rtl;

@@ -1,0 +1,67 @@
+|control_acceso_top
+CLOCK_50 => sincronizador_2ff:u_sync_rst.clk
+CLOCK_50 => sincronizador_2ff:u_sync_val.clk
+CLOCK_50 => detector_flanco:u_detector.clk
+CLOCK_50 => fsm_acceso:u_fsm.clock
+KEY[0] => sincronizador_2ff:u_sync_rst.entrada_async
+KEY[1] => sincronizador_2ff:u_sync_val.entrada_async
+SW[0] => Equal0.IN3
+SW[1] => Equal0.IN1
+SW[2] => Equal0.IN2
+SW[3] => Equal0.IN0
+LED[0] <= fsm_acceso:u_fsm.led_espera
+LED[1] <= fsm_acceso:u_fsm.led_aceptado
+LED[2] <= fsm_acceso:u_fsm.led_rechazado
+LED[3] <= <GND>
+LED[4] <= <GND>
+LED[5] <= <GND>
+LED[6] <= <GND>
+LED[7] <= <GND>
+
+
+|control_acceso_top|sincronizador_2ff:u_sync_rst
+clk => etapa2.CLK
+clk => etapa1.CLK
+entrada_async => etapa1.DATAIN
+salida_sync <= etapa2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|control_acceso_top|sincronizador_2ff:u_sync_val
+clk => etapa2.CLK
+clk => etapa1.CLK
+entrada_async => etapa1.DATAIN
+salida_sync <= etapa2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|control_acceso_top|detector_flanco:u_detector
+clk => entrada_ant.CLK
+rst => entrada_ant.OUTPUTSELECT
+entrada => entrada_ant.DATAA
+entrada => pulso.IN1
+pulso <= pulso.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|control_acceso_top|fsm_acceso:u_fsm
+clock => fstate~1.DATAIN
+reset => reg_fstate.ESPERA.OUTPUTSELECT
+reset => reg_fstate.ACEPTADO.OUTPUTSELECT
+reset => reg_fstate.RECHAZADO.OUTPUTSELECT
+reset => led_espera.OUTPUTSELECT
+reset => led_rechazado.OUTPUTSELECT
+reset => led_aceptado.OUTPUTSELECT
+validar => process_1.IN0
+validar => process_1.IN0
+validar => reg_fstate.OUTPUTSELECT
+validar => reg_fstate.OUTPUTSELECT
+validar => reg_fstate.OUTPUTSELECT
+validar => process_1.IN0
+validar => process_1.IN0
+codigo_ok => process_1.IN1
+codigo_ok => process_1.IN1
+codigo_ok => process_1.IN1
+codigo_ok => process_1.IN1
+led_espera <= led_espera.DB_MAX_OUTPUT_PORT_TYPE
+led_rechazado <= led_rechazado.DB_MAX_OUTPUT_PORT_TYPE
+led_aceptado <= led_aceptado.DB_MAX_OUTPUT_PORT_TYPE
+
+
