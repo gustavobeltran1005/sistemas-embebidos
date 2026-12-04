@@ -1,0 +1,121 @@
+|sumador_n
+A[0] => sumador_completo:etapas:0:fa.A
+A[1] => sumador_completo:etapas:1:fa.A
+A[2] => sumador_completo:etapas:2:fa.A
+A[3] => sumador_completo:etapas:3:fa.A
+B[0] => sumador_completo:etapas:0:fa.B
+B[1] => sumador_completo:etapas:1:fa.B
+B[2] => sumador_completo:etapas:2:fa.B
+B[3] => sumador_completo:etapas:3:fa.B
+Cin => sumador_completo:etapas:0:fa.Cin
+S[0] <= sumador_completo:etapas:0:fa.S
+S[1] <= sumador_completo:etapas:1:fa.S
+S[2] <= sumador_completo:etapas:2:fa.S
+S[3] <= sumador_completo:etapas:3:fa.S
+Cout <= sumador_completo:etapas:3:fa.Cout
+
+
+|sumador_n|sumador_completo:\etapas:0:fa
+A => lab7hito1:ms1.A
+B => lab7hito1:ms1.B
+Cin => lab7hito1:ms2.B
+S <= lab7hito1:ms2.S
+Cout <= Cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:0:fa|lab7hito1:ms1
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:0:fa|lab7hito1:ms2
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:1:fa
+A => lab7hito1:ms1.A
+B => lab7hito1:ms1.B
+Cin => lab7hito1:ms2.B
+S <= lab7hito1:ms2.S
+Cout <= Cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:1:fa|lab7hito1:ms1
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:1:fa|lab7hito1:ms2
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:2:fa
+A => lab7hito1:ms1.A
+B => lab7hito1:ms1.B
+Cin => lab7hito1:ms2.B
+S <= lab7hito1:ms2.S
+Cout <= Cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:2:fa|lab7hito1:ms1
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:2:fa|lab7hito1:ms2
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:3:fa
+A => lab7hito1:ms1.A
+B => lab7hito1:ms1.B
+Cin => lab7hito1:ms2.B
+S <= lab7hito1:ms2.S
+Cout <= Cout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:3:fa|lab7hito1:ms1
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sumador_n|sumador_completo:\etapas:3:fa|lab7hito1:ms2
+A => S.IN0
+A => C.IN0
+B => S.IN1
+B => C.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+C <= C.DB_MAX_OUTPUT_PORT_TYPE
+
+

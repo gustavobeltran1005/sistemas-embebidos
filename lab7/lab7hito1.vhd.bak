@@ -1,0 +1,25 @@
+-- =============================================================
+-- Laboratorio 7 - Hito 1
+-- Entidad: medio_sumador
+-- Descripcion: medio sumador de 1 bit con asignaciones concurrentes
+--   S = A xor B   suma
+--   C = A and B   acarreo
+-- =============================================================
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity medio_sumador is
+    port (
+        A : in  std_logic;
+        B : in  std_logic;
+        S : out std_logic;
+        C : out std_logic
+    );
+end medio_sumador;
+
+architecture flujo_datos of medio_sumador is
+begin
+    -- Asignaciones concurrentes, se reevaluan cada vez que cambia A o B
+    S <= A xor B;
+    C <= A and B;
+end flujo_datos;

@@ -1,0 +1,150 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\54225\Desktop\lab7\simulation\modelsim
+Elab7hito1
+Z1 w1796274454
+Z2 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z3 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z4 dC:\Users\54225\Desktop\lab7\simulation\modelsim
+Z5 8C:/Users/54225/Desktop/lab7/lab7hito1.vhd
+Z6 FC:/Users/54225/Desktop/lab7/lab7hito1.vhd
+l0
+L11
+VD>bi7?QYVMk7F]JZDo]go0
+Z7 OV;C;10.1d;51
+31
+Z8 !s108 1796339677.144000
+Z9 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab7/lab7hito1.vhd|
+Z10 !s107 C:/Users/54225/Desktop/lab7/lab7hito1.vhd|
+Z11 o-93 -work work -O0
+Z12 tExplicit 1
+!s100 l=hC@F]]Fo0hCi9fVjb^G3
+!i10b 1
+Aflujo
+R2
+R3
+Z13 DEx4 work 9 lab7hito1 0 22 D>bi7?QYVMk7F]JZDo]go0
+l21
+L20
+Vi1f?h6G4oDCJ99hc`RQge1
+R7
+31
+R8
+R9
+R10
+R11
+R12
+!s100 Gh6hk>KdG`@V22AP<hoED2
+!i10b 1
+Esumador_completo
+Z14 w1796276483
+R2
+R3
+R4
+Z15 8C:/Users/54225/Desktop/lab7/sumador_completo.vhd
+Z16 FC:/Users/54225/Desktop/lab7/sumador_completo.vhd
+l0
+L10
+V2k2^A5mL`S@mN?hUEgScI2
+R7
+31
+Z17 !s108 1796339677.230000
+Z18 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab7/sumador_completo.vhd|
+Z19 !s107 C:/Users/54225/Desktop/lab7/sumador_completo.vhd|
+R11
+R12
+!s100 2^4oj?=1Y@Q;o?6BRb:]W1
+!i10b 1
+Aestructural
+R13
+R2
+R3
+Z20 DEx4 work 16 sumador_completo 0 22 2k2^A5mL`S@mN?hUEgScI2
+l25
+L20
+V0d<;MW1hm9MgK<`Y[7n881
+R7
+31
+R17
+R18
+R19
+R11
+R12
+!s100 GkHJe74nkN=TzGb;=eOhI1
+!i10b 1
+Esumador_n
+Z21 w1796339642
+R2
+R3
+R4
+Z22 8C:/Users/54225/Desktop/lab7/sumador_n.vhd
+Z23 FC:/Users/54225/Desktop/lab7/sumador_n.vhd
+l0
+L11
+VX7B52hnhkS77m2Bfg5c^O3
+R7
+31
+Z24 !s108 1796339677.313000
+Z25 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab7/sumador_n.vhd|
+Z26 !s107 C:/Users/54225/Desktop/lab7/sumador_n.vhd|
+R11
+R12
+!s100 JT0ag@=Q724[B]:ZUCPIA1
+!i10b 1
+Aestructural
+R20
+R2
+R3
+Z27 DEx4 work 9 sumador_n 0 22 X7B52hnhkS77m2Bfg5c^O3
+l27
+L24
+VTd3h6:cO=Z:D5V]7goR;E2
+R7
+31
+R24
+R25
+R26
+R11
+R12
+!s100 oj0EA5i@cZ^7glM1CKLa=0
+!i10b 1
+Etb_sumador_n
+Z28 w1796281061
+Z29 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+R2
+R3
+R4
+Z30 8C:/Users/54225/Desktop/lab7/tb_sumador_n.vhd
+Z31 FC:/Users/54225/Desktop/lab7/tb_sumador_n.vhd
+l0
+L15
+VzB>CXoGJSC:f>ZDZoRjkB2
+!s100 Um;f>7CK<BT=hGI5UkoDH3
+R7
+31
+!i10b 1
+Z32 !s108 1796339677.408000
+Z33 !s90 -reportprogress|300|-93|-work|work|C:/Users/54225/Desktop/lab7/tb_sumador_n.vhd|
+Z34 !s107 C:/Users/54225/Desktop/lab7/tb_sumador_n.vhd|
+R11
+R12
+Asim
+R27
+R29
+R2
+R3
+DEx4 work 12 tb_sumador_n 0 22 zB>CXoGJSC:f>ZDZoRjkB2
+l27
+L18
+V[l_Se^`CSo4N[R2aHhbiV2
+!s100 I>lGPlWkaf1o7hZg;?1I>0
+R7
+31
+!i10b 1
+R32
+R33
+R34
+R11
+R12
