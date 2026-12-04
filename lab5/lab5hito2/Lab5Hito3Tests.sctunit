@@ -1,0 +1,110 @@
+testclass HornoTests for statechart Statechart {
+
+	// P1: sin eventos -> detenido, puerta cerrada, MICROONDAS
+	@Test
+	operation p1_inicial() {
+		enter
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert active(Statechart.seleccion.MICROONDAS)
+		assert indicador_microondas == true
+		assert indicador_grill == false
+		assert microondas_activo == false
+		assert grill_activo == false
+		exit
+	}
+
+	// P2: startStop -> startStop
+	@Test
+	operation p2_inicio_y_detencion() {
+		enter
+		raise startStop
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert microondas_activo == true
+		assert grill_activo == false
+		raise startStop
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert microondas_activo == false
+		assert grill_activo == false
+		exit
+	}
+
+	// P3: abrir_puerta -> startStop (no inicia)
+	@Test
+	operation p3_no_inicia_con_puerta_abierta() {
+		enter
+		raise abrir_puerta
+		raise startStop
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert microondas_activo == false
+		assert grill_activo == false
+		exit
+	}
+
+	// P4: startStop -> abrir_puerta
+	@Test
+	operation p4_abrir_corta_microondas() {
+		enter
+		raise startStop
+		raise abrir_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert microondas_activo == false
+		assert grill_activo == false
+		exit
+	}
+
+	// P5: modo -> startStop -> abrir_puerta
+	@Test
+	operation p5_grill_interrumpido_conserva_modo() {
+		enter
+		raise modo
+		raise startStop
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert grill_activo == true
+		assert microondas_activo == false
+		raise abrir_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert active(Statechart.seleccion.GRILL)
+		assert grill_activo == false
+		assert microondas_activo == false
+		exit
+	}
+
+	// P6: abrir_puerta -> modo -> cerrar_puerta
+	@Test
+	operation p6_modo_con_puerta_abierta() {
+		enter
+		raise abrir_puerta
+		raise modo
+		raise cerrar_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert active(Statechart.seleccion.GRILL)
+		assert indicador_grill == true
+		assert grill_activo == false
+		exit
+	}
+
+	// P7: startStop -> abrir_puerta -> cerrar_puerta
+	@Test
+	operation p7_cerrar_no_reanuda() {
+		enter
+		raise startStop
+		raise abrir_puerta
+		raise cerrar_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert microondas_activo == false
+		exit
+	}
+
+	// P8: startStop -> modo
+	@Test
+	operation p8_modo_ignorado_funcionando() {
+		enter
+		raise startStop
+		raise modo
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert active(Statechart.seleccion.MICROONDAS)
+		assert microondas_activo == true
+		assert grill_activo == false
+		exit
+	}
+}

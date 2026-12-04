@@ -1,0 +1,14 @@
+<testsuite name="HornoAvisoTests" time="">
+  <testcase name="p2_detener_genera_aviso" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.p2_detener_genera_aviso" time="">
+  </testcase>
+  <testcase name="t1_aviso_finaliza_solo" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.t1_aviso_finaliza_solo" time="">
+  </testcase>
+  <testcase name="t2_abrir_no_genera_aviso" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.t2_abrir_no_genera_aviso" time="">
+  </testcase>
+  <testcase name="t3_abrir_cancela_aviso" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.t3_abrir_cancela_aviso" time="">
+  </testcase>
+  <testcase name="t4_reinicio_cancela_aviso" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.t4_reinicio_cancela_aviso" time="">
+  </testcase>
+  <testcase name="t5_modo_no_reinicia_plazo" classname="platform:/resource/lab5hito4/HornoAvisoTests.sctunit#HornoAvisoTests.t5_modo_no_reinicia_plazo" time="">
+  </testcase>
+</testsuite>

@@ -1,0 +1,116 @@
+// Hito 4 - Horno con aviso de 2 s (estado "aviso" dentro de DETENIDO.sub_estadosdetenido)
+// Incluye P2 adaptado (tras detener se entra en aviso) y las pruebas T1-T5.
+// En cada paso se verifican las invariantes de seguridad.
+testclass HornoAvisoTests for statechart Statechart {
+
+	// P2 con aviso: startStop -> startStop
+	@Test
+	operation p2_detener_genera_aviso() {
+		enter
+		raise startStop
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert microondas_activo == true
+		raise startStop
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.aviso)
+		assert aviso_activo == true
+		assert microondas_activo == false
+		assert grill_activo == false
+		exit
+	}
+
+	// T1: iniciar y detener voluntariamente -> aviso y apagado automatico a los 2 s
+	@Test
+	operation t1_aviso_finaliza_solo() {
+		enter
+		raise startStop
+		raise startStop
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.aviso)
+		assert aviso_activo == true
+		assert !(microondas_activo || grill_activo)
+		proceed 1900 ms
+		assert aviso_activo == true
+		proceed 100 ms
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert aviso_activo == false
+		assert !(microondas_activo || grill_activo)
+		assert active(Statechart.seleccion.MICROONDAS)
+		exit
+	}
+
+	// T2: iniciar y abrir la puerta -> se detiene sin aviso
+	@Test
+	operation t2_abrir_no_genera_aviso() {
+		enter
+		raise startStop
+		raise abrir_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert aviso_activo == false
+		assert !(microondas_activo || grill_activo)
+		proceed 3 s
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert aviso_activo == false
+		exit
+	}
+
+	// T3: detener y abrir la puerta antes de 2 s -> aviso cancelado de inmediato
+	@Test
+	operation t3_abrir_cancela_aviso() {
+		enter
+		raise startStop
+		raise startStop
+		proceed 1 s
+		assert aviso_activo == true
+		raise abrir_puerta
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert aviso_activo == false
+		assert !(microondas_activo || grill_activo)
+		// el temporizador quedo cancelado: no hay transicion pendiente
+		proceed 2 s
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.abierta)
+		assert aviso_activo == false
+		exit
+	}
+
+	// T4: detener y volver a iniciar antes de 2 s -> aviso cancelado y nueva operacion
+	@Test
+	operation t4_reinicio_cancela_aviso() {
+		enter
+		raise startStop
+		raise startStop
+		proceed 1 s
+		raise startStop
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert aviso_activo == false
+		assert microondas_activo == true
+		assert grill_activo == false
+		proceed 2 s
+		assert active(Statechart.operacion.FUNCIONANDO)
+		assert aviso_activo == false
+		exit
+	}
+
+	// T5: detener y cambiar de modo a los 0,8 s -> el aviso termina a los 2 s de la detencion
+	@Test
+	operation t5_modo_no_reinicia_plazo() {
+		enter
+		raise startStop
+		raise startStop
+		proceed 800 ms
+		raise modo
+		assert active(Statechart.seleccion.GRILL)
+		assert indicador_grill == true
+		assert indicador_microondas == false
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.aviso)
+		assert aviso_activo == true
+		assert !(microondas_activo || grill_activo)
+		proceed 1100 ms
+		assert aviso_activo == true
+		proceed 100 ms
+		assert active(Statechart.operacion.DETENIDO.sub_estadosdetenido.cerrada)
+		assert aviso_activo == false
+		assert active(Statechart.seleccion.GRILL)
+		assert !(microondas_activo || grill_activo)
+		exit
+	}
+}
+

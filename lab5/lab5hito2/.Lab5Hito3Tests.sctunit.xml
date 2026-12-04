@@ -1,0 +1,18 @@
+<testsuite name="HornoTests" time="">
+  <testcase name="p1_inicial" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p1_inicial" time="">
+  </testcase>
+  <testcase name="p2_inicio_y_detencion" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p2_inicio_y_detencion" time="">
+  </testcase>
+  <testcase name="p3_no_inicia_con_puerta_abierta" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p3_no_inicia_con_puerta_abierta" time="">
+  </testcase>
+  <testcase name="p4_abrir_corta_microondas" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p4_abrir_corta_microondas" time="">
+  </testcase>
+  <testcase name="p5_grill_interrumpido_conserva_modo" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p5_grill_interrumpido_conserva_modo" time="">
+  </testcase>
+  <testcase name="p6_modo_con_puerta_abierta" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p6_modo_con_puerta_abierta" time="">
+  </testcase>
+  <testcase name="p7_cerrar_no_reanuda" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p7_cerrar_no_reanuda" time="">
+  </testcase>
+  <testcase name="p8_modo_ignorado_funcionando" classname="platform:/resource/lab5hito2/Lab5Hito3Tests.sctunit#HornoTests.p8_modo_ignorado_funcionando" time="">
+  </testcase>
+</testsuite>
